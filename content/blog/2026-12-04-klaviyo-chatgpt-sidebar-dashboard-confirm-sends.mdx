@@ -1,0 +1,76 @@
+---
+title: "Klaviyo put a performance dashboard in ChatGPT's sidebar. Read with it before you send with it"
+description: "Klaviyo's ChatGPT app now pins a performance dashboard in the sidebar. Read one flow with it, check the numbers in Klaviyo, and confirm every send."
+date: "2026-12-04"
+tags: ["SMALL BUSINESS", "AI TOOLS", "CHATGPT", "EMAIL MARKETING"]
+slug: "klaviyo-chatgpt-sidebar-dashboard-confirm-sends"
+---
+
+If you pay for Klaviyo and ChatGPT, the two now sit closer together than they did a month ago. In a Nov. 23 post, Klaviyo said its app for ChatGPT now has "a performance dashboard pinned to your sidebar and suggested prompts to get you started" ([Klaviyo](https://www.klaviyo.com/blog/connect-klaviyo-to-chatgpt)). The same post says the dashboard "works across ChatGPT on desktop, web, and mobile" ([Klaviyo](https://www.klaviyo.com/blog/connect-klaviyo-to-chatgpt)).
+
+The reading part is useful. The same connection can also send campaigns to your customers, and that part deserves more caution than the launch post gives it.
+
+Our take: use the sidebar to read. Run one recent flow through it, check what it tells you against Klaviyo's own reports, and keep every send behind a confirmation you actually read. A/B tests stay in Klaviyo. That last one isn't our preference. It's Klaviyo's rule.
+
+## What Klaviyo actually shipped
+
+The Nov. 23 post lists three things on the sidebar dashboard: "Campaign and flow totals," "Top-performing campaigns and flows by revenue," and "Performance by date range, with drill-downs into specific campaigns and flows" ([Klaviyo](https://www.klaviyo.com/blog/connect-klaviyo-to-chatgpt)). Tagging @Klaviyo in any chat still works, per the post. The sidebar is a faster way in.
+
+The analysis features are the vendor's claims, and we haven't tested them on a client account. Klaviyo says tapping Analyze on any table or row surfaces "Segment performance or cohort over-indexing" and "Highlighted opportunities or anomalies," and that flow analysis includes "Step-by-step performance," "Entry rate trends" and "Drop-off points" ([Klaviyo](https://www.klaviyo.com/blog/connect-klaviyo-to-chatgpt)). Ask what to do next, and the post says ChatGPT will suggest things like "Optimal send windows" and "Audience or cohort suggestions" based on your Klaviyo data.
+
+Treat those suggestions as ideas to check, not instructions. Klaviyo's own help article says the same thing in different words.
+
+## The help article is the page to read
+
+Klaviyo's Help Center article, "How to use the Klaviyo app for ChatGPT," was updated Oct. 28 and predates the sidebar ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)). It's still the page with the rules.
+
+Who can connect: "You must be an Owner, Admin, or Manager in Klaviyo" ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)). You need "a ChatGPT interface that supports Apps," and the article says "OpenAI determines which devices and environments support Apps." You authenticate with OAuth. Neither page names a ChatGPT plan, a Klaviyo plan or a region, so we can't tell you whether yours qualifies. If you don't see the Apps section in ChatGPT, the article says your interface may not support it yet.
+
+What it can do goes well past reading. With the required permissions, the help article says the app can "Create email and SMS campaigns as drafts," "Create flows and change their status," and "Create and update lists and segments" ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)). It also says, before you connect, that the app "can read data and make changes in Klaviyo, including sending campaigns, when you grant the required permissions." On sending, it's blunt:
+
+> Send email and SMS campaigns after confirming the send. Review the audience, content, and send time before approving; messages already sent cannot be recalled.
+
+That confirmation is the only thing between a draft and every inbox on the list. The help article says you can change a flow's status ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)). There's no equivalent for a text that already went out.
+
+Two more limits from the same article. "Campaigns with A/B tests must be sent from Klaviyo; the app does not support scheduling them." And "Campaign and flow tables display up to 20 rows," so ask for a specific flow or date range if you have a lot of them ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)).
+
+## Cross-check before you change anything
+
+Klaviyo's help article has a section titled "Mitigate hallucinations." Its advice: "Validate key metrics in Klaviyo before making decisions" and "Ask ChatGPT to cite campaign IDs, flow names, or dates used in its analysis" ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)). When the vendor's own documentation tells you to check its AI's numbers, check them.
+
+It's easy to do. The article says "Every campaign or flow card includes a link back to Klaviyo," and that for message-by-message results you can ask ChatGPT to break down the report by flow message. Open the link, set the same date range in Klaviyo and compare the numbers.
+
+This matters most before you change a send time or an audience. Both appear in Klaviyo's own list of "what should I do next" suggestions ("Optimal send windows" and "Audience or cohort suggestions"), and both touch every future recipient. We made the same argument about books in our [QuickBooks in ChatGPT post](/blog/quickbooks-chatgpt-plugin-what-to-keep-in-quickbooks): ask in the chat, and make the change in the system of record.
+
+## A worked example: reading a drop-off
+
+**This is an example with made-up numbers, not a client's data.** Every figure below is an assumption, chosen to show the math.
+
+Say a three-person skincare shop asks the sidebar to analyze its welcome flow over the last 30 days, and it flags a drop-off at message 2.
+
+- **Example numbers:** message 1 was delivered 1,200 times and got 96 clicks. 96 ÷ 1,200 = 8.0% click rate.
+- **Example numbers:** message 2 was delivered 900 times and got 36 clicks. 36 ÷ 900 = 4.0% click rate.
+- **Example numbers:** message 3 was delivered 750 times and got 30 clicks. 30 ÷ 750 = 4.0% click rate.
+
+Two different things are going on. Deliveries fell from 1,200 to 900, a loss of 300, or 300 ÷ 1,200 = 25% of the people who got message 1. Click rate halved, from 8.0% to 4.0%. A summary that says "big drop-off at message 2" blends those together.
+
+They have different fixes. If those 300 people left because they bought and a flow filter removed them, that's the flow working. If the click rate halved because message 2 is weak, the copy is the problem. Open the flow in Klaviyo through the card's link before you rewrite anything, check the delivery and click counts for the same 30 days, and look at what removes people between steps. If ChatGPT's numbers don't match Klaviyo's, stop there and trust Klaviyo.
+
+## A test plan for one hour
+
+Here's what we'd run in one sitting. The minutes add up to 55.
+
+1. **Connect (10 minutes).** Per the help article, browse apps in the ChatGPT sidebar, select Klaviyo, sign in, review the requested permissions and select Allow ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)). Read that permissions screen. It's where you find out whether this connection can send.
+2. **Open the dashboard (5 minutes).** Pick the last 30 days. Write down the top flow and top campaign by revenue.
+3. **Analyze one flow (15 minutes).** Pick a flow you know well. Ask for a message-by-message breakdown and ask it to name the flow and dates it used.
+4. **Cross-check (10 minutes).** Open the flow in Klaviyo from the card and compare deliveries, clicks and revenue for the same range.
+5. **Watch one draft (10 minutes).** Ask for a draft campaign to an internal test list only. The help article says "Creating a campaign does not send it" ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)). Open the draft in Klaviyo and check the audience, the content and the send time. Don't approve a send in this session.
+6. **Write it down (5 minutes).** What it got right, what didn't match, and the one change you'd consider making next week in Klaviyo.
+
+Until you've watched a draft go all the way through to a test list and checked it, every send waits on a confirmation you read line by line. The same rule we gave Square sellers in our [Squaremates post](/blog/squaremates-free-square-sellers-approve-before-send) applies here: the approval step is your last chance to catch a mistake.
+
+## What we don't know yet
+
+Klaviyo's post says "And soon, create complete Klaviyo campaigns directly from ChatGPT" ([Klaviyo](https://www.klaviyo.com/blog/connect-klaviyo-to-chatgpt)), while the help article already lists drafting and sending ([Klaviyo Help Center](https://help.klaviyo.com/hc/en-us/articles/44510690715931)). We read that as the full campaign builder still coming, with drafts and confirmed sends available now. Neither page mentions rate limits or plan requirements. And we haven't seen how the one-click anomaly detection performs on a small list, where a handful of orders can swing a week.
+
+Want a second set of eyes on a flow analysis, or a draft before you approve the send? Email us at [team@lirium.ai](mailto:team@lirium.ai).
