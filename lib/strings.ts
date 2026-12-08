@@ -16,7 +16,7 @@ export const strings = {
       post: '.',
     },
     subline:
-      'An independent studio bringing seven years of Fortune 100 governance-platform engineering to businesses that have outgrown spreadsheets.',
+      'We put AI agents into production with the controls a Fortune 100 auditor would expect: scoped access, audit trails, spend caps, and human sign-off where it counts.',
     cta: 'Start a conversation',
     meta: ['PRACTICE EST. 2019', 'FORTUNE 100 CLIENTELE', 'ENGLISH / ESPAÑOL'],
   },
@@ -26,18 +26,18 @@ export const strings = {
     items: [
       {
         label: 'ADVISORY',
-        title: 'Know what’s worth automating.',
-        body: 'A structured working session with founders and operators. We map where time and money leak, and leave you with a prioritized roadmap — whether or not you build with us.',
+        title: 'Know what’s worth automating, and what it costs.',
+        body: 'An agent and AI-spend audit. We map what’s already running inside your tools, what it can touch, and what it will bill you, then leave you with a prioritized roadmap, whether or not you build with us.',
       },
       {
         label: 'SYSTEMS',
-        title: 'Purpose-built platforms.',
-        body: 'Invoicing, inventory, client portals, internal dashboards — engineered around how your operation actually runs, delivered production-ready. Not a prototype, not a template.',
+        title: 'Agents, built to be audited.',
+        body: 'Custom agents wired into the systems you already run, each with its own identity, scoped permissions, and a log of every action. Delivered production-ready. Not a demo, not a template.',
       },
       {
-        label: 'AI OPERATIONS',
-        title: 'Models, put to work.',
-        body: 'Document processing, customer response drafting, reporting that writes itself. Applied where it pays for itself, skipped where it doesn’t.',
+        label: 'GOVERNANCE',
+        title: 'Governance that keeps up.',
+        body: 'Runtime limits, review queues, and cost meters for the agents you build and the ones your vendors ship. Readiness for the Colorado and California AI rules that take effect January 1, 2027.',
       },
     ],
     terms: [
@@ -55,7 +55,7 @@ export const strings = {
       },
       {
         k: 'BUILT TO HAND OVER',
-        v: 'Documentation, clean ownership, no lock-in.',
+        v: 'Documentation, a log of every agent action, clean ownership, no lock-in.',
       },
     ],
   },
@@ -124,7 +124,7 @@ export const strings = {
     blurb: 'One conversation is usually enough to know whether we’re the right fit.',
     location: 'Miami, FL · Ciudad de Panamá',
     entity: 'Challenger Corporation USA, S.A.',
-    copyright: '© 2026',
+    copyright: `© ${new Date().getFullYear()}`,
     legal: {
       privacy: 'Privacy',
       terms: 'Terms',
