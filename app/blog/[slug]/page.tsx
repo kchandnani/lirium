@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Nav } from '@/components/nav'
-import { formatDate, getPost, getAllPosts } from '@/lib/mdx-posts'
+import { formatDate, formatTag, getPost, getAllPosts } from '@/lib/mdx-posts'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 
@@ -85,7 +85,7 @@ const components = {
     <tr className="border-b border-hairline">{children}</tr>
   ),
   th: ({ children }: { children: React.ReactNode }) => (
-    <th className="px-4 py-3 text-left font-mono text-[12px] tracking-[0.05em] uppercase text-steel">
+    <th className="px-4 py-3 text-left text-[13px] font-medium text-steel">
       {children}
     </th>
   ),
@@ -121,8 +121,8 @@ export default async function PostPage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <p className="font-mono text-[11px] tracking-[0.1em] text-steel">
-          {formatDate(post.date)} · {post.tags.join(' · ')}
+        <p className="text-[14px] text-steel">
+          <span className="mono-label">{formatDate(post.date)}</span> · {formatTag(post.tags[0])}
         </p>
         <h1 className="display mt-4 text-[32px] md:text-[44px]">
           {post.title}
@@ -141,11 +141,11 @@ export default async function PostPage({
         <div className="mt-14 border-t border-hairline pt-8 md:flex md:items-center md:justify-between">
           <Link
             href="/blog"
-            className="font-mono text-[11px] tracking-[0.1em] text-cobalt uppercase"
+            className="text-[14px] font-medium text-cobalt"
           >
             ← All posts
           </Link>
-          <p className="mt-4 font-mono text-[11px] tracking-[0.1em] text-steel uppercase md:mt-0">
+          <p className="mt-4 text-[14px] text-steel md:mt-0">
             Building something like this?{' '}
             <a href="mailto:team@lirium.ai" className="text-cobalt">
               team@lirium.ai

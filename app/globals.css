@@ -12,7 +12,6 @@
   --cobalt: #2f3ab2;
   --verdigris: #257c6f;
   --amber: #a97b24;
-  --iris: linear-gradient(90deg, #2f3ab2, #2c8c7d, #b8862f);
 }
 
 @theme inline {
@@ -54,27 +53,25 @@ body {
   outline-offset: 3px;
 }
 
-/* Big statements: tight grotesk, one accent word per headline */
+/* Big statements: tight grotesk */
 .display {
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 0.98;
 }
 
-/* Tiny mono eyebrows and metadata */
+/* Section labels: sentence case, set in the text face */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--steel);
 }
 
+/* Figures only: years, dates, IDs */
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Pill CTA */
@@ -139,20 +136,10 @@ body {
   text-decoration-thickness: 1px;
 }
 
-/* The signature — used exactly once, under the wordmark in the hero */
-.iris-rule {
-  height: 2px;
-  background: var(--iris);
-  transform-origin: left;
-}
-
 /* Page-load moment */
 @media (prefers-reduced-motion: no-preference) {
   .hero-fade {
     animation: hero-fade 500ms ease-out both;
-  }
-  .iris-draw {
-    animation: iris-draw 700ms ease-out 500ms both;
   }
   .reveal {
     opacity: 0;
@@ -173,14 +160,5 @@ body {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes iris-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }

@@ -48,6 +48,20 @@ export function getPost(slug: string): Post | undefined {
   return posts.find((p) => p.slug === slug)
 }
 
+// Tags are stored in caps in frontmatter; show the first one in sentence
+// case, keeping acronyms and product names as written.
+const KEEP: Record<string, string> = {
+  AI: 'AI', FTC: 'FTC', API: 'API', GEMINI: 'Gemini', CLAUDE: 'Claude',
+  CHATGPT: 'ChatGPT', OPENAI: 'OpenAI', COLORADO: 'Colorado',
+  CALIFORNIA: 'California', ETIQA: 'Etiqa', HEALTH: 'Health',
+}
+export function formatTag(tag: string) {
+  return tag
+    .split(' ')
+    .map((w, i) => KEEP[w] ?? (i === 0 ? w[0] + w.slice(1).toLowerCase() : w.toLowerCase()))
+    .join(' ')
+}
+
 export function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`)
     .toLocaleDateString('en-US', {
@@ -56,5 +70,4 @@ export function formatDate(iso: string) {
       year: 'numeric',
       timeZone: 'UTC',
     })
-    .toUpperCase()
 }

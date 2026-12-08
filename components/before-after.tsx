@@ -2,24 +2,24 @@
 
 import { useState } from 'react'
 
-/* Two states, one switch. Flip it and every number flips with it —
-   the story is money and time. */
+/* Two states, one switch. The same three questions an auditor asks about
+   any agent, answered the usual way and the way we set it up. */
 
-const STATS = [
+const ROWS = [
   {
-    label: 'TIME SPENT ON ADMIN',
-    before: { big: '11 hrs / week', note: 'typing invoices, counting stock, chasing payments' },
-    after: { big: '40 min / week', note: 'you review and approve — workflows do the work' },
+    label: 'Who the agent acts as',
+    before: { big: 'A shared admin login', note: 'Everything it does looks like a person did it' },
+    after: { big: 'Its own identity', note: 'Scoped to the one job it was given' },
   },
   {
-    label: 'MONEY SITTING OVERDUE',
-    before: { big: '$8,400', note: 'nobody noticed invoice 0043 was never sent' },
-    after: { big: '$0', note: 'invoices send, remind, and reconcile themselves' },
+    label: 'What it can spend',
+    before: { big: 'Whatever the vendor bills', note: 'The overage shows up on next month’s invoice' },
+    after: { big: 'A cap per agent', note: 'An alert before the cap, a hard stop at it' },
   },
   {
-    label: 'HOW WORK GETS DONE',
-    before: { big: 'By hand, ×6 tools', note: 'the same order retyped into three different places' },
-    after: { big: 'Automated end-to-end', note: 'order → invoice → inventory → books, untouched' },
+    label: 'When something goes wrong',
+    before: { big: 'Nobody can say which agent', note: 'No record of what it saw or who allowed it' },
+    after: { big: 'Every action on record', note: 'What it did, what it saw, who signed off' },
   },
 ]
 
@@ -28,48 +28,42 @@ function Pane({ side, active }: { side: 'before' | 'after'; active: boolean }) {
   return (
     <div
       aria-hidden={!active}
-      className={`absolute inset-0 flex flex-col p-5 transition-all duration-500 ease-out md:p-8 ${
+      className={`absolute inset-0 flex flex-col p-5 transition-opacity duration-500 ease-out md:p-8 ${
         isBefore ? 'bg-[#f1e9d6]' : 'bg-[#fbf9f2]'
       } ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
     >
-      <div className="flex h-[24px] items-center justify-between font-mono text-[10px] tracking-[0.14em]">
+      <div className="flex h-6 items-center justify-between text-[14px] font-medium">
         <span className={isBefore ? 'text-[#b3452f]' : 'text-[#2f6b52]'}>
-          {isBefore ? 'THE OLD WAY' : 'WITH LIRIUM'}
+          {isBefore ? 'The usual setup' : 'With Lirium'}
         </span>
-        <span
-          className={`rounded-[3px] px-2 py-0.5 ${
-            isBefore
-              ? 'bg-[#efd9cc] text-[#b3452f]'
-              : 'bg-[#e3ecdf] text-[#2f6b52]'
-          }`}
-        >
-          {isBefore ? 'EVERY WEEK' : 'RUNNING ITSELF'}
+        <span className="text-steel font-normal">
+          {isBefore ? 'Common today' : 'What we put in place'}
         </span>
       </div>
       <div className="flex flex-1 flex-col justify-evenly">
-        {STATS.map((stat, i) => {
-          const v = isBefore ? stat.before : stat.after
+        {ROWS.map((row, i) => {
+          const v = isBefore ? row.before : row.after
           return (
             <div
-              key={stat.label}
+              key={row.label}
               className={`border-t py-3 md:py-4 ${
                 isBefore ? 'border-[#ddd2b8]' : 'border-[#e8e3d2]'
-              } transition-all duration-500 md:grid md:grid-cols-12 md:items-baseline md:gap-4 ${
+              } transition-[opacity,transform] duration-500 ease-out md:grid md:grid-cols-12 md:items-baseline md:gap-4 ${
                 active ? 'translate-y-0' : 'translate-y-2'
               }`}
               style={{ transitionDelay: active ? `${i * 70}ms` : '0ms' }}
             >
-              <span className="font-mono text-[10px] tracking-[0.14em] text-[#9a937e] md:col-span-4">
-                {stat.label}
+              <span className="block text-[13px] text-steel md:col-span-3 md:text-[14px]">
+                {row.label}
               </span>
               <span
-                className={`display block text-[24px] md:col-span-4 md:text-[32px] ${
+                className={`display mt-1 block text-[22px] md:col-span-5 md:mt-0 md:text-[28px] ${
                   isBefore ? 'text-[#b3452f]' : 'text-[#2f6b52]'
                 }`}
               >
                 {v.big}
               </span>
-              <span className="text-[12px] text-steel md:col-span-4 md:text-[13px]">
+              <span className="mt-1 block text-[13px] text-steel md:col-span-4 md:mt-0">
                 {v.note}
               </span>
             </div>
@@ -87,34 +81,34 @@ export function BeforeAfter() {
     <div>
       <div
         role="tablist"
-        aria-label="Before and after Lirium"
-        className="inline-flex rounded-full border border-[#cfc9b6] bg-[#efeadd] p-1 font-mono text-[11px] tracking-[0.1em]"
+        aria-label="The usual setup compared with Lirium"
+        className="inline-flex rounded-[10px] border border-[#cfc9b6] bg-[#efeadd] p-1 text-[14px]"
       >
         <button
           type="button"
           role="tab"
           aria-selected={!after}
           onClick={() => setAfter(false)}
-          className={`rounded-full px-4 py-1.5 transition-colors duration-200 ${
+          className={`rounded-[6px] px-4 py-1.5 transition-colors duration-200 ${
             !after ? 'bg-ink text-paper' : 'text-steel hover:text-ink'
           }`}
         >
-          THE OLD WAY
+          The usual setup
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={after}
           onClick={() => setAfter(true)}
-          className={`rounded-full px-4 py-1.5 transition-colors duration-200 ${
+          className={`rounded-[6px] px-4 py-1.5 transition-colors duration-200 ${
             after ? 'bg-ink text-paper' : 'text-steel hover:text-ink'
           }`}
         >
-          WITH LIRIUM
+          With Lirium
         </button>
       </div>
 
-      <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-[10px] border border-hairline sm:aspect-[16/9] md:aspect-[2.5/1]">
+      <div className="relative mt-4 aspect-[4/5] overflow-hidden rounded-[12px] border border-hairline sm:aspect-[16/9] md:aspect-[2.5/1]">
         <Pane side="before" active={!after} />
         <Pane side="after" active={after} />
       </div>

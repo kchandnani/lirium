@@ -21,7 +21,7 @@ function Window({
           {title}
         </span>
         {right && (
-          <span className="ml-auto rounded-full bg-[#eef1e6] px-2 py-0.5 text-[9px] font-medium tracking-[0.08em] text-[#4c7a45]">
+          <span className="ml-auto text-[10px] text-[#4c7a45]">
             {right}
           </span>
         )}
@@ -42,7 +42,7 @@ function StatCard({
 }) {
   return (
     <div className="rounded-[8px] border border-[#ece7da] bg-white px-3 py-2">
-      <p className="text-[8.5px] font-medium tracking-[0.1em] text-[#9a937e] uppercase">
+      <p className="text-[9px] text-[#8a8371]">
         {label}
       </p>
       <p
@@ -82,7 +82,7 @@ export function GrcMock() {
     ['KYC-482', 'Beneficial ownership', 'Passed', 'ok'],
   ] as const
   return (
-    <Window title="Controls — Q3 Attestation" right="AUDIT READY">
+    <Window title="Controls — Q3 Attestation" right="Audit ready">
       <div className="flex">
         <div className="hidden w-[110px] shrink-0 border-r border-[#ece7da] bg-[#f5f2ea] p-2.5 sm:block">
           {['Overview', 'Controls', 'Findings', 'Audit trail', 'Reports'].map(
@@ -136,7 +136,7 @@ export function AgentMock() {
     ['#a97b24', 'Payouts reconciled vs ledger', 'Ops · 02:31', 'Done', 'ok'],
   ] as const
   return (
-    <Window title="Night Shift — Operations" right="UNATTENDED · 41 DAYS">
+    <Window title="Night Shift — Operations" right="Reviewed daily">
       <div className="flex">
         <div className="min-w-0 flex-1 p-3">
           {feed.map(([dot, task, meta, status, tone]) => (
@@ -157,9 +157,7 @@ export function AgentMock() {
           ))}
         </div>
         <div className="hidden w-[128px] shrink-0 border-l border-[#ece7da] bg-[#f5f2ea] p-2.5 sm:block">
-          <p className="text-[8.5px] font-medium tracking-[0.1em] text-[#9a937e] uppercase">
-            Crew
-          </p>
+          <p className="text-[9px] text-[#8a8371]">Crew</p>
           {[
             ['#2f3ab2', 'Planner', 'plans & reviews'],
             ['#257c6f', 'Engineering', 'builds & tests'],
@@ -176,10 +174,10 @@ export function AgentMock() {
               </div>
             </div>
           ))}
-          <p className="mt-3 border-t border-[#e3ddcd] pt-2 text-[8.5px] tracking-[0.08em] text-[#9a937e] uppercase">
-            Human input
+          <p className="mt-3 border-t border-[#e3ddcd] pt-2 text-[9px] text-[#8a8371]">
+            Human review
           </p>
-          <p className="font-mono text-[13px] text-[#2f6b52]">None</p>
+          <p className="text-[11px] font-medium text-[#2f6b52]">Before anything ships</p>
         </div>
       </div>
     </Window>
@@ -194,7 +192,7 @@ export function FntzMock() {
     ['T. Kelce', 'TE · KC', '14.6', 18],
   ] as const
   return (
-    <Window title="FNTZ — Week 8" right="4 LEAGUES SYNCED">
+    <Window title="FNTZ — Week 8" right="4 leagues synced">
       <div className="p-3">
         <div className="grid grid-cols-3 gap-2">
           <StatCard label="Proj record" value="9–3" tone="ok" />
@@ -202,9 +200,9 @@ export function FntzMock() {
           <StatCard label="Waiver rank" value="#1" />
         </div>
         <div className="mt-2 overflow-hidden rounded-[8px] border border-[#ece7da] bg-white">
-          <div className="flex justify-between border-b border-[#f2eee3] px-3 py-1.5 text-[8.5px] tracking-[0.1em] text-[#9a937e] uppercase">
-            <span>Start / sit board</span>
-            <span>Proj · Injury risk</span>
+          <div className="flex justify-between border-b border-[#f2eee3] px-3 py-1.5 text-[9px] text-[#8a8371]">
+            <span>Start or sit</span>
+            <span>Projection · injury risk</span>
           </div>
           {players.map(([name, meta, proj, risk]) => (
             <div
@@ -259,8 +257,8 @@ export function EtiqaMock() {
   )
 }
 
-/* Hero collage: the studio's artifacts layered like a composed still —
-   tilted, overlapping, lit by the panel's glow. */
+/* Hero collage: the studio's artifacts layered like a composed still,
+   tilted and overlapping. */
 export function HeroVisual() {
   return (
     <div aria-hidden="true" className="relative h-full min-h-[440px]">
