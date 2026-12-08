@@ -2,6 +2,8 @@
 
 Upcoming blog topics. Check off when published with the date and URL.
 
+**Read `content/EDITORIAL.md` before every run.** It sets the audience, sourcing rules and the maintenance pass. Topics below are leads, not facts: verify every claim at the source before writing.
+
 Format: `- [ ] topic` for upcoming, `- [x] topic — published YYYY-MM-DD — <url>` for published.
 
 ## Publish First (Priority 1-5)
@@ -27,3 +29,13 @@ Format: `- [ ] topic` for upcoming, `- [x] topic — published YYYY-MM-DD — <u
 - [x] QuickBooks now works inside ChatGPT: nine skills, and what to keep inside QuickBooks itself — published 2026-11-03 — https://lirium.ai/blog/quickbooks-chatgpt-plugin-what-to-keep-in-quickbooks
 - [x] Google's free Gemini just got weaker. Is it time to pay for an AI plan? — published 2026-11-05 — https://lirium.ai/blog/google-gemini-free-weaker-pay-for-ai-plan
 - [x] Census: about 1 in 4 businesses now use AI. Benchmark yourself by sector — published 2026-11-09 — https://lirium.ai/blog/census-ai-use-benchmark-small-business
+
+## Agent governance, spend and compliance (from 2026-12-08)
+
+- [ ] Colorado's AI rules take effect Jan 1, 2027: what an agent deployment needs to log and disclose (talk to counsel)
+- [ ] Gartner expects 40% of enterprises to demote or retire agents by 2027. The governance gaps behind that, and how to find yours first
+- [ ] Your agents need their own identities: what AWS, Microsoft Entra and Google now offer, and what to set up first
+- [ ] Agents that act without human approval: surveys show adoption is ahead of enforcement. A one-page approval policy
+- [ ] An inventory of the agents you already pay for: Copilot, Breeze, Agentforce, Fin, Zoom. What each can touch by default
+- [ ] Token spend is the new cloud bill: setting per-agent caps and alerts across OpenAI, Anthropic and Google
+- [ ] Zoom can turn a meeting into assigned work: the permissions to set before the agent sees the call
