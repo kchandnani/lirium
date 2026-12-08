@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
+// Static export: `next build` writes out/, which Cloudflare Pages serves.
+// Redirects live in public/_redirects (next.config redirects don't apply
+// to a static export).
 const nextConfig = {
+  output: 'export',
   reactStrictMode: true,
   turbopack: {
     root: __dirname,
@@ -9,15 +13,6 @@ const nextConfig = {
   },
   trailingSlash: false,
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-  async redirects() {
-    return [
-      {
-        source: '/contact',
-        destination: '/#contact',
-        permanent: true,
-      },
-    ]
-  }
 }
 
 module.exports = nextConfig 
