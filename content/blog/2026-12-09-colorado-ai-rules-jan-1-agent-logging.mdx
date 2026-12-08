@@ -1,0 +1,95 @@
+---
+title: "Colorado's AI laws take effect Jan. 1, 2027. What an agent deployment needs to log and disclose"
+description: "Colorado's ADMT and chatbot laws take effect Jan. 1, 2027. How to scope your AI agents, what to log per decision, what to disclose, and what vendors owe you."
+date: "2026-12-09"
+tags: ["COMPLIANCE", "AGENT GOVERNANCE", "COLORADO"]
+slug: "colorado-ai-rules-jan-1-agent-logging"
+---
+
+Colorado's two AI statutes take effect Jan. 1, 2027. SB 26-189, the Automated Decision-Making Technology (ADMT) Act, applies to consequential decisions made on or after that date ([SB 26-189, Section 5](https://leg.colorado.gov/bill_files/116489/download)). HB 26-1263, the Chatbot Safety Act, puts duties on chatbot operators on and after the same date ([HB 26-1263](https://leg.colorado.gov/bill_files/116772/download)). The Attorney General's implementing rules, 4 CCR 904-6, were adopted Nov. 19, 2026 ([adopted rules](https://www.sos.state.co.us/CCR/Upload/AGORequest/AdoptedRules02026-00360.docx)).
+
+We've covered [what the laws require](/blog/colorado-california-ai-laws-jan-1-2027) and [the chatbot exemptions](/blog/colorado-chatbot-admt-rules-oct-26). We spent seven years building governance, risk and compliance platforms for Fortune 100 financial services, and an examiner's first request is always the same: show me. So below we turn the rules into an evidence trail for agents you build and agents you rent, like Copilot, Agentforce, Fin or HubSpot Breeze.
+
+This is a practitioner's reading, not legal advice. Talk to counsel, including about the timing questions below.
+
+## Where the rules stand
+
+The Secretary of State's docket lists an adopted date of 11/19/2026 and an AG opinion requested date of 11/20/2026 ([SOS eDocket 2026-00360](https://www.sos.state.co.us/CCR/eDocketDetails.do?trackingNum=2026-00360)). The AG's page says that, once the AG's opinion is in and the rules are filed and published, they "will become final twenty days after publication" ([Colorado AG](https://coag.gov/ai/)). Rule 1.3 says they take effect on the date the Secretary of State publishes. When we checked on Dec. 8, 2026, the docket showed no publication date.
+
+One more clock. In xAI's federal suit against the Attorney General, an April 27 order bars the AG from starting enforcement, investigations included, for violations of SB 24-205 or legislation replacing it that occur up to 14 days after the court rules on xAI's preliminary injunction motion. xAI has 28 days "after final adoption of rulemaking" to file that motion ([D. Colo. minute order](https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.24.0.pdf)). Which date counts as final adoption is not settled. Build the evidence trail either way.
+
+## Step 1: Decide which test each agent faces
+
+One agent can face both of these tests.
+
+**The ADMT test.** ADMT is technology that processes personal data and computes output, such as scores, rankings or recommendations, used to make, guide or assist a decision about a person. It excludes tools used solely to summarize, organize, translate, draft, route or present information for human review. It also excludes conversational tech that isn't contracted, marketed, configured or intended for consequential decisions *and* is under an acceptable use policy that prohibits that use ([SB 26-189, C.R.S. 6-1-1701(2)](https://leg.colorado.gov/bill_files/116489/download)). A consequential decision touches education, employment, housing, financial or lending services, insurance, health care or government services, and excludes customer service triage, advertising and routine workflow ([C.R.S. 6-1-1701(3) and (6)](https://leg.colorado.gov/bill_files/116489/download)).
+
+Two details matter for agents. First, "Consumer" includes employees and Colorado-resident job applicants ([C.R.S. 6-1-1701(4)](https://leg.colorado.gov/bill_files/116489/download); Rule 2.2). An internal HR agent is in play. Second, Rule 6.2 presumes material influence when an output constrains an option set, sets a threshold, or produces a rank, score, classification, recommendation, prediction or other inference about the person, and a decision-maker reviews it, it screens what they see, or it decides without a human. You rebut the presumption with evidence: a cutoff documented in advance and applied consistently, or a human who independently reviewed substantial other information, had the time, authority and expertise to do it, and reached a decision consistent with it ([adopted rules, Rule 6.2](https://www.sos.state.co.us/CCR/Upload/AGORequest/AdoptedRules02026-00360.docx)). That evidence has to exist before anyone asks.
+
+**The chatbot test.** A covered chatbot must be accessible to the general public. Rule 2.2 excludes an "internal-only workforce deployment through restricted, authenticated environments that are not Consumer-facing." The statute also excludes bots primarily designed for customer support or transactions, narrow-topic bots, tools built and marketed for business productivity, and tools used solely internally ([HB 26-1263](https://leg.colorado.gov/bill_files/116772/download)). Rule 9.2 says the Department will "look beyond an Operator's stated design intent" to the tool's actual design and function. Keep the configuration that proves it.
+
+Our reading: a support agent answering order questions is probably outside both tests. Copilot drafting a summary for a manager probably falls in the drafting exclusion. An agent that ranks applicants, flags employees for a performance plan, or recommends a collections referral is presumed in.
+
+## Step 2: Inventory every agent
+
+For each agent, record: owner, vendor, model and version, what personal data it reads, which decisions its output reaches, whether Colorado residents or employees are affected, which test applies, and the written scoping call with its date. The statute requires records reasonably necessary to show compliance for three years after each decision, and names version identifiers, changelogs and documentation of material mitigation changes as examples ([C.R.S. 6-1-1703](https://leg.colorado.gov/bill_files/116489/download)). An agent whose prompt or tools change weekly needs a changelog that keeps up.
+
+## Step 3: Log each decision so you can answer the clocks
+
+The rules set response deadlines that only a per-decision log can meet:
+
+- **15 days** to answer a request for more information, including the ADMT's name, version, developer, and the types, categories and named sources of personal data used (Rule 7.6).
+- **45 days** to hand over the personal data used, which includes the final rank, score, classification or inference plus all ADMT inputs; one 45-day extension with notice (Rules 8.3 and 8.6).
+- **10 days** to acknowledge a human review request and **45 days** to finish it (Rule 8.7).
+
+Rule 8.7 also lists what a human review record must show: reviewer identity, authority and training; timestamps; the primary evidence available; the reviewer's access to the tool's intended use, limitations, inputs and principal factors; the outcome; and a written justification. The reasons "must be specific to the evidence provided, and not a recitation of the Covered ADMT's general logic" ([adopted rules, Rule 8.7](https://www.sos.state.co.us/CCR/Upload/AGORequest/AdoptedRules02026-00360.docx)).
+
+**Sample decision log record. This is our suggestion, not the rule's text.** Each field notes the requirement it supports.
+
+- `decision_id`, `decided_at`, `retain_until` (decision date plus three years: C.R.S. 6-1-1703)
+- `colorado_nexus` (resident, employee or applicant: C.R.S. 6-1-1701(4))
+- `covered_domain`, `decision`, `adverse_outcome` flag (C.R.S. 6-1-1701(1), (6))
+- `agent_name`, `agent_version`, `developer`, `config_version` (Rule 7.6; C.R.S. 6-1-1703)
+- `output_type` (score, rank, threshold, recommendation) and `output_value` (Rules 6.2, 8.3)
+- `inputs` with data category and named source for each (Rules 7.6, 8.3)
+- `human_reviewer`, `time_spent`, `other_evidence_reviewed`, `pre_documented_cutoff_id` (Rule 6.2 rebuttal)
+- `notice_version` shown before use (C.R.S. 6-1-1704(1))
+- `adverse_disclosure_sent_at`, `channels`, `template_version` (Rules 7.2 to 7.4)
+- `requests[]` with type, received, acknowledged, completed, extension reason (Rules 7.6, 8.6, 8.7)
+
+## Step 4: Write the notices
+
+**Before use.** Give clear and conspicuous notice that a covered ADMT is or will be used, with instructions to get more information. A prominent public notice at the point of interaction qualifies ([C.R.S. 6-1-1704(1) and (2)](https://leg.colorado.gov/bill_files/116489/download)). Every notice must meet Rule 3.2: plain language, WCAG 2.2 accessibility, every language you already use with that person, readable on every device.
+
+**After an adverse outcome.** Within 30 days, in writing, through every channel you normally use with the person, and in at least 12-point font on paper (Rules 7.2 and 7.4). Describe the decision and the agent's role with specificity. The rules' own test: saying the tool was used to "automate a review of the Consumer's Personal Data" is insufficient, while "automate a review of credit report information and employment verification information" is sufficient ([adopted rules, Rule 7.4](https://www.sos.state.co.us/CCR/Upload/AGORequest/AdoptedRules02026-00360.docx)). Name any automatic denial factor, and say so if information was incomplete. Include an online link available at any hour, and an explanation of correction and human review rights with a unified way to use them. Unless you deal with the person only online and directly, you need at least two request methods (Rule 8.2). Rule 7.7 lets ECOA or FCRA adverse action notices do double duty if they carry the required information.
+
+**For covered chatbots.** For adult users (minors get stricter rules), disclose that it's AI at the first interaction each calendar day, then either persistently or at least every three hours, and whenever a user asks. A continuous interaction ends after 60 idle minutes (Rules 2.2 and 11.2).
+
+## Step 5: Get the developer's documentation
+
+A developer of covered ADMT owes you intended and known harmful uses, training data categories, known limitations, instructions for use, monitoring and human review, information you need for disclosures, and notice of material updates ([C.R.S. 6-1-1702](https://leg.colorado.gov/bill_files/116489/download)). Rule 5.2 adds specifics: which decisions the tool is and isn't suited for, what data it requires, how to collect aggregate monitoring data, and how to find the reasoning and primary factors behind a specific output. Under Rule 5.3, a vendor can withhold only trade secrets or legally protected information, must cite the legal authority, and must still give you as much as it can, such as a summary.
+
+Two traps. A vendor's duty applies only where the tool was marketed, configured, contracted, sold or licensed for consequential decisions ([C.R.S. 6-1-1702(3)](https://leg.colorado.gov/bill_files/116489/download)), so a general-purpose agent platform may owe you nothing while you still owe consumers everything. And if a vendor runs the ADMT for you, you remain the deployer, though you can contract for their help (Rule 4.3).
+
+## Enforcement
+
+The AG enforces the ADMT Act, exclusively so for its disclosure and consumer-rights duties. Violations are deceptive trade practices, and there's no new private right of action. Before acting, the AG must give notice and 60 days to cure where a cure is possible, except for knowing or repeated violations; that cure provision is repealed Jan. 1, 2030 ([C.R.S. 6-1-1706](https://leg.colorado.gov/bill_files/116489/download)). In its cover note to the October interim draft, the AG's office wrote: "While the laws go into effect on January 1, 2027 per the statute, the Attorney General's policy has been to focus on egregious and intentional violations of the law" ([Colorado AG](https://coag.gov/app/uploads/2026/10/2026.09.28-Interim-Rules-Cover-Letter_updated-v2.docx)). Treat that as discretion, not a promise.
+
+## The checklist
+
+1. List every agent that reads personal data about Colorado residents or employees.
+2. Run both tests on each and write down the call, with date and owner.
+3. Turn on version and config changelogs, kept three years.
+4. Start the per-decision log for every in-scope agent before Jan. 1, 2027.
+5. Write down cutoffs and human-review steps before decisions are made.
+6. Publish the point-of-interaction notice and test it against Rule 3.2.
+7. Draft adverse outcome templates per decision type and test every channel.
+8. Stand up the request intake with the 10, 15 and 45 day clocks.
+9. Name and train reviewers with real authority to override.
+10. Send each vendor a Rule 5.2 documentation request and track the answers.
+
+## What we don't know
+
+We don't know the publication date, so the rules' effective date is still open. We don't know how the court will read "final adoption" in the xAI order or how that suit will come out. As of Dec. 8, 2026, there was no enforcement record to show how the presumption of material influence or commercial reasonableness will be judged. And we haven't seen how the major agent vendors will answer Rule 5.2 requests.
+
+Want help mapping your agents to these rules? Email us at [team@lirium.ai](mailto:team@lirium.ai).
