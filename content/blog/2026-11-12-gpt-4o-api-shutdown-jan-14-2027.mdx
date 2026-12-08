@@ -6,7 +6,9 @@ tags: ["SMALL BUSINESS", "AI COSTS", "AUTOMATION"]
 slug: "gpt-4o-api-shutdown-jan-14-2027"
 ---
 
-OpenAI has put a date on the models a lot of small business automations were built on. On Jan. 14, 2027, five dated snapshots of GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini come out of the API, and OpenAI names `gpt-6-luna` as the replacement for all four ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)).
+*Updated Dec. 8, 2026: OpenAI's Help Center now gives Feb. 28, 2027 as the custom GPT retirement date for FedRAMP workspaces and approved Enterprise deferrals, and its deprecations page has moved, so we've corrected the date, links and quotes below.*
+
+OpenAI has put a date on the models a lot of small business automations were built on. On Jan. 14, 2027, five dated snapshots of GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini come out of the API, and OpenAI names `gpt-6-luna` as the replacement for all four ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)).
 
 That's 63 days from today. Nov. 12 to Nov. 30 is 18 days, December is 31, and January runs 14 more, so 18 + 31 + 14 = 63. Subtract the holidays and the honest number is smaller.
 
@@ -14,21 +16,21 @@ If a freelancer, a Zap or a Make scenario built your quote bot, inbox triage or 
 
 ## What OpenAI actually listed
 
-The entry is dated Oct. 14, 2026. OpenAI says it "notified developers using certain GPT-4 series models of their deprecation and removal from the API on January 14, 2027" ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)). The table names four families and five dated snapshots: GPT-4o (`gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`), GPT-4o mini (`gpt-4o-mini-2024-07-18`), GPT-4.1 (`gpt-4.1-2025-04-14`) and GPT-4.1 mini (`gpt-4.1-mini-2025-04-14`). Then comes the line for anyone who paid to train a custom model:
+The entry is dated Oct. 14, 2026, and marks these GPT-4 series models deprecated, with removal from the API on Jan. 14, 2027 ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)). The table names four families and five dated snapshots: GPT-4o (`gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`), GPT-4o mini (`gpt-4o-mini-2024-07-18`), GPT-4.1 (`gpt-4.1-2025-04-14`) and GPT-4.1 mini (`gpt-4.1-mini-2025-04-14`). Then comes the line for anyone who paid to train a custom model:
 
-> Fine-tuned versions of these models follow the same shutdown schedule as their underlying base models.
+> Fine-tuned versions of the models listed above follow the same shutdown schedule as their underlying base models.
 
 There's no like-for-like rebuild, either. The `gpt-6-luna` model page lists fine-tuning as "Not supported" ([OpenAI](https://platform.openai.com/docs/models/gpt-6-luna)), and OpenAI's pricing page says "Fine-tuning is closed to new users" ([OpenAI pricing](https://platform.openai.com/docs/pricing)).
 
-Two details the headline skips. The entry lists the bare names by family, not as strings, but OpenAI's model pages mark `gpt-4o`, `gpt-4o-mini`, `gpt-4.1` and `gpt-4.1-mini` as "Deprecated," and each one's default snapshot is on the Jan. 14 list ([GPT-4o](https://platform.openai.com/docs/models/gpt-4o), [GPT-4o mini](https://platform.openai.com/docs/models/gpt-4o-mini), [GPT-4.1](https://platform.openai.com/docs/models/gpt-4.1), [GPT-4.1 mini](https://platform.openai.com/docs/models/gpt-4.1-mini)). Treat an unpinned `gpt-4o` as affected. And `gpt-4o-2024-05-13` isn't on the list because it's already gone, shut down Oct. 23, 2026 ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)). If something still calls it, it has been failing for 20 days.
+Two details the headline skips. The entry lists the bare names by family, not as strings, but OpenAI's model pages mark `gpt-4o`, `gpt-4o-mini`, `gpt-4.1` and `gpt-4.1-mini` as "Deprecated," and each one's default snapshot is on the Jan. 14 list ([GPT-4o](https://platform.openai.com/docs/models/gpt-4o), [GPT-4o mini](https://platform.openai.com/docs/models/gpt-4o-mini), [GPT-4.1](https://platform.openai.com/docs/models/gpt-4.1), [GPT-4.1 mini](https://platform.openai.com/docs/models/gpt-4.1-mini)). Treat an unpinned `gpt-4o` as affected. And `gpt-4o-2024-05-13` isn't on the list because it's already gone, shut down Oct. 23, 2026 ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)). If something still calls it, it has been failing for 20 days.
 
 The page covers the API only. It says nothing about ChatGPT or Azure OpenAI, and OpenAI's pricing page notes that its models on Microsoft Azure "are billed through those services" ([OpenAI pricing](https://platform.openai.com/docs/pricing)). If you run on Azure, check Microsoft's schedule instead of assuming this date.
 
 ## This is not the Dec. 11 deadline
 
-Different cutoff, different product. Custom GPTs inside ChatGPT "are scheduled to retire on Dec 11, 2026," with Feb. 11, 2027 for FedRAMP workspaces and approved Enterprise deferrals ([OpenAI Help Center](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)). That's GPTs built in the ChatGPT app moving to plugins. Jan. 14 is about code and automations calling the API.
+Different cutoff, different product. Custom GPTs inside ChatGPT "are scheduled to retire on Dec 11, 2026," with Feb. 28, 2027 for FedRAMP workspaces and Enterprise workspaces with a qualifying, approved deferral ([OpenAI Help Center](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)). That's GPTs built in the ChatGPT app moving to plugins. Jan. 14 is about code and automations calling the API.
 
-To keep things interesting, Dec. 11 is also an API date. Older `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` and `o3-pro` snapshots shut down that day ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)). If someone "upgraded" your flow to `gpt-5-mini` last year, that's the earlier fire.
+To keep things interesting, Dec. 11 is also an API date. Older `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` and `o3-pro` snapshots shut down that day ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)). If someone "upgraded" your flow to `gpt-5-mini` last year, that's the earlier fire.
 
 ## Where the model string lives
 
@@ -38,21 +40,21 @@ To keep things interesting, Dec. 11 is also an API date. Older `gpt-5`, `gpt-5-m
 
 **n8n.** In the OpenAI node, the Text resource offers Generate a Chat Completion and Generate a Model Response, each with a Model parameter. For the first, n8n's docs still say "try `gpt-4o` if you need high intelligence or `gpt-4o-mini` if you need the fastest speed and lowest cost" ([n8n Docs](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.openai/text-operations)). Plenty of workflows were built by people who followed that line.
 
-**Custom code.** Search the code and environment variables for `gpt-4o` and `gpt-4.1`. OpenAI's List models endpoint returns a `shutdown_date` field for exactly this ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)), and Make's Make an API call module can query `/v1/models` without any code ([Make](https://apps.make.com/YGEjzzoHuH8WBQJegVBSx)).
+**Custom code.** Search the code and environment variables for `gpt-4o` and `gpt-4.1`. OpenAI's List models endpoint returns a `shutdown_date` field for exactly this ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)), and Make's Make an API call module can query `/v1/models` without any code ([Make](https://apps.make.com/YGEjzzoHuH8WBQJegVBSx)).
 
 ## Defaults and aliases won't save you
 
-A bare alias isn't a hedge. `gpt-4o` points to the default snapshot `gpt-4o-2024-08-06` ([OpenAI](https://platform.openai.com/docs/models/gpt-4o)), which is on the list. The last cleanup is the precedent: when `gpt-4-0613` shut down Oct. 23, the `gpt-4` alias was listed right beside it ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)).
+A bare alias isn't a hedge. `gpt-4o` points to the default snapshot `gpt-4o-2024-08-06` ([OpenAI](https://platform.openai.com/docs/models/gpt-4o)), which is on the list. The last cleanup is the precedent: when `gpt-4-0613` shut down Oct. 23, the `gpt-4` alias was listed right beside it ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)).
 
-When a tool picks the model for you, the vendor decides when it changes, and vendor docs lag. Zapier's comparison page still lists `babbage-002`, `davinci-002` and `gpt-3.5-turbo-instruct` for Send Prompt ([Zapier](https://help.zapier.com/hc/en-us/articles/34534135938317-Choosing-the-right-ChatGPT-OpenAI-action-to-send-messages)). OpenAI shut all three down Sept. 28, 2026 ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)). When the Assistants API went, Zapier's notice was blunt: "On August 26, 2026, Zaps using these actions will stop working" ([Zapier](https://help.zapier.com/hc/en-us/articles/44865998484365-Important-update-ChatGPT-users-OpenAI-Assistants-API-deprecation)).
+When a tool picks the model for you, the vendor decides when it changes, and vendor docs lag. Zapier's comparison page still lists Babbage-002, Davinci-002 and gpt-3.5-turbo-instruct under "Deprecated chat models" ([Zapier](https://help.zapier.com/hc/en-us/articles/34534135938317-Choosing-the-right-ChatGPT-OpenAI-action-to-send-messages)). OpenAI shut all three down Sept. 28, 2026 ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)). When the Assistants API went, Zapier's notice was blunt: "On August 26, 2026, Zaps using these actions will stop working" ([Zapier](https://help.zapier.com/hc/en-us/articles/44865998484365-Important-update-ChatGPT-users-OpenAI-Assistants-API-deprecation)).
 
-Our favorite detail: when OpenAI retired two GPT-4 snapshots on March 26, 2026, its recommended replacement was `gpt-5` or `gpt-4.1` ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)). The replacement now needs a replacement.
+Our favorite detail: when OpenAI retired two GPT-4 snapshots on March 26, 2026, its recommended replacement was `gpt-5` or `gpt-4.1` ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)). The replacement now needs a replacement.
 
 ## Test Luna on real tickets, not a demo prompt
 
 Pull 20 to 50 real tickets, quote requests or emails from the last month. Run them through your current model and `gpt-6-luna` side by side, and have whoever normally checks the output grade both without knowing which is which. Do it before the holidays eat December.
 
-Watch the settings. Luna is a reasoning model with `medium` as its default effort, and in Chat Completions it supports function calling only with reasoning effort set to `none` ([OpenAI](https://platform.openai.com/docs/models/gpt-6-luna)). Make says the same thing: None is "Required to use Tools (functions) with GPT-5.6 and GPT-6 Sol or Luna models" ([Make](https://apps.make.com/YGEjzzoHuH8WBQJegVBSx)). And reasoning tokens are "billed as output tokens" ([OpenAI reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)), which changes the cost math.
+Watch the settings. Luna is a reasoning model with `medium` as its default effort, and in Chat Completions it supports function calling only with reasoning effort set to `none` ([OpenAI](https://platform.openai.com/docs/models/gpt-6-luna)). Make says the same thing: None is "Required for Tools (functions) with GPT-5.6, GPT-6 Sol / Luna, and GPT-6.1 Terra models" ([Make](https://apps.make.com/YGEjzzoHuH8WBQJegVBSx)). And reasoning tokens are "billed as output tokens" ([OpenAI reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)), which changes the cost math.
 
 ## The cost math
 
