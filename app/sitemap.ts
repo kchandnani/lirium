@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    {
+      url: 'https://lirium.ai/zooheist',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
     ...posts.map((post) => ({
       url: `https://lirium.ai/blog/${post.slug}`,
       lastModified: new Date(`${post.date}T00:00:00Z`),

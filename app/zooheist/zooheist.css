@@ -1,0 +1,96 @@
+/* Zoo Heist page. Scoped by class names; the rest of the site is untouched. */
+
+.px {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.zh-pixel {
+  font-family: var(--font-silkscreen), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+}
+
+.zh-island {
+  transition: width 520ms cubic-bezier(0.2, 0.9, 0.3, 1.08),
+    height 520ms cubic-bezier(0.2, 0.9, 0.3, 1.08),
+    border-radius 520ms cubic-bezier(0.2, 0.9, 0.3, 1.08);
+  overflow: hidden;
+}
+
+.zh-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.zh-eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  background: currentColor;
+}
+.zh-eq.is-on i {
+  background: #f2aa34;
+}
+
+.zh-strip {
+  scrollbar-width: none;
+}
+.zh-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zh-eq.is-on i {
+    animation: zh-eq 900ms steps(4) infinite;
+  }
+  .zh-eq.is-on i:nth-child(2) {
+    animation-delay: -300ms;
+  }
+  .zh-eq.is-on i:nth-child(3) {
+    animation-delay: -600ms;
+  }
+  .zh-pop {
+    animation: zh-pop 420ms steps(6) both;
+  }
+  .zh-bob {
+    animation: zh-bob 1.6s steps(2) infinite;
+  }
+}
+
+@keyframes zh-eq {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+@keyframes zh-pop {
+  0% {
+    transform: scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes zh-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zh-island {
+    transition: none;
+  }
+}
