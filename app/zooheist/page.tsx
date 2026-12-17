@@ -89,7 +89,7 @@ const STEPS = [
   {
     sprite: { name: 'hero-cheer', w: 43, h: 41 },
     title: 'Open the bag',
-    body: 'Every item rolls its own rarity. The odds are printed in the game, and they’re the real ones.',
+    body: 'Every item rolls its own rarity, from grey Common to gold Legendary. Most bags are ordinary. Some aren’t.',
   },
 ]
 
@@ -163,7 +163,7 @@ export default function ZooHeist() {
             <div className="relative flex flex-col gap-2 border-t border-dark-line px-8 py-5 text-[13px] text-dark-muted md:flex-row md:justify-between md:px-14">
               <span>Coming to iPhone</span>
               <span>Dynamic Island and Lock Screen</span>
-              <span>Odds shown in the game</span>
+              <span>Five minutes to overnight</span>
             </div>
           </div>
         </section>
@@ -213,14 +213,13 @@ export default function ZooHeist() {
                     have to find.
                   </p>
                   <div className="mt-8">
-                    {RARITIES.map((r, i) => (
+                    {RARITIES.map((r) => (
                       <div
                         key={r.key}
-                        className="grid grid-cols-[56px_1fr_auto] items-center border-t border-dark-line py-2.5 text-[14px]"
+                        className="grid grid-cols-[56px_1fr] items-center border-t border-dark-line py-2.5 text-[14px]"
                       >
                         <ItemSprite index={4} rarity={r.key} scale={1} />
                         <span style={{ color: r.color }}>{r.label}</span>
-                        <span className="mono-label text-paper/85">{r.odds}</span>
                       </div>
                     ))}
                   </div>
@@ -230,9 +229,6 @@ export default function ZooHeist() {
                 <Reveal>
                   <LootRoll />
                   <p className="mt-4 text-center text-[13px] text-dark-muted">
-                    Uses the game’s real drop table. Legendary is 1 in 5,000.
-                  </p>
-                  <p className="mt-2 text-center text-[13px] text-dark-muted">
                     <Link
                       href="/blog/dynamic-island-games"
                       className="text-paper underline decoration-1 underline-offset-4"
