@@ -10,6 +10,7 @@ export type PostMetadata = {
   description: string
   date: string
   tags: string[]
+  image?: string
 }
 
 export type Post = PostMetadata & {
@@ -35,6 +36,7 @@ export function getAllPosts(): Post[] {
         description: data.description as string,
         date: data.date as string,
         tags: data.tags as string[],
+        image: (data.image as string | undefined) ?? undefined,
         content,
       }
     })

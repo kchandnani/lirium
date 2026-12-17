@@ -1,0 +1,60 @@
+---
+title: "Dynamic Island games: what Apple allows, and the one we built"
+description: "Can you play a game in the iPhone Dynamic Island? What Live Activities can and can't do, the 8-hour limit, and how Zoo Heist, our idle heist game, is built around them."
+date: "2026-12-17"
+tags: ["GAMES", "IOS", "ZOO HEIST"]
+slug: "dynamic-island-games"
+image: "/zh/og.png"
+checked: "2026-12-17"
+---
+
+Yes, you can play a game in the Dynamic Island, within limits. Anything that lives there is a Live Activity, Apple's format for showing an app's current state in the island, on the Lock Screen, in the Mac menu bar and on a paired Apple Watch ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)). Live Activities were designed for deliveries, rides and match scores, so a game has to fit rules written for a pizza tracker. We are building one, [Zoo Heist](/zooheist), an idle heist game for the Dynamic Island. These are the rules that shaped it, with links to the Apple pages that set them.
+
+## What a Dynamic Island game can do
+
+- **Show a small view and a big one.** With one activity running, the island shows a compact view split around the camera. Touch and hold it and it opens into an expanded view ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)). For the two iPhone screen sizes in Apple's specs, the compact view is listed at about 52 to 62 points wide by 37 tall, and the expanded view at 84 to 160 points tall ([Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/live-activities)). That's room for a sprite and a few characters.
+- **Count down by itself.** SwiftUI's timer text displays a timer counting through an interval you give it, and Apple notes that in a widget its content keeps changing as the timer counts, after the system has archived the view ([SwiftUI docs](https://developer.apple.com/documentation/swiftui/text/init(timerinterval:pauseTime:countsDown:showsHours:))). A game doesn't have to wake up every second to tick a clock.
+- **Offer a button.** Buttons and toggles work through Apple's App Intents framework ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)). Apple's design guidance asks you to keep it to a single control where you can ([Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/live-activities)).
+- **Reach phones without an island.** The Lock Screen version of a Live Activity shows on iPhone and iPad, and as a banner on devices that don't have the Dynamic Island ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)).
+
+## What it can't do
+
+- **Run longer than eight hours.** A Live Activity can stay active for up to eight hours. After that the system ends it and removes it from the island, though it can stay on the Lock Screen for up to four more hours, 12 in total ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)). Apple's design guide says they work best for activities that "don’t exceed eight hours" ([Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/live-activities)).
+- **Animate on its own terms.** The system ignores an app's own animation modifiers and applies its own timing, and on Always-On displays it skips animation entirely to save battery ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)). Apple's design guide caps Live Activity animations at two seconds ([Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/live-activities)). The format is built for changes, not constant motion.
+- **Go online.** Each Live Activity runs in its own sandbox with no network access. New data has to come from the app or from push notifications ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)). Those pushes have an hourly budget. Low-priority pushes (priority 5) don't count against it, and going over can get updates throttled ([Apple developer docs](https://developer.apple.com/documentation/activitykit/starting-and-updating-live-activities-with-activitykit-push-notifications)).
+- **Carry much state.** All the data for a Live Activity, including every update, has to fit in 4 KB combined ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)).
+- **Start whenever it likes.** In general the app has to be in the foreground to start one, and people can switch off Live Activities for any app in Settings ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)).
+
+## What already lives in the island
+
+The best-known example is Pixel Pals by Christian Selig, which puts pixel-art pets on the Home Screen, the Lock Screen and in Live Activities. When we checked on Dec. 17, 2026, it had a 4.6 rating from 38,000 ratings, and its App Store category was Graphics & Design, not Games. The apps suggested alongside it were more pets, wallpapers and launchers ([App Store](https://apps.apple.com/us/app/pixel-pals-widget-pet-game/id6443919232)).
+
+Our reading: so far the island is mostly a place to keep a companion. Very few apps treat it as a place to run a game, with progress, loot and a reason to come back.
+
+## Zoo Heist: an idle game built for the Dynamic Island
+
+[Zoo Heist](/zooheist) is an idle heist game for iPhone. You play a red panda burglar who lives at the top of your phone. Send him on a job, put the phone away, and he comes back with a bag of loot. The job is the Live Activity, so each rule above turned into a design decision.
+
+| Apple's rule | What Zoo Heist does |
+| --- | --- |
+| Eight hours, then it ends | Jobs run 5 minutes, 30 minutes, 2 hours or 7.5 hours overnight, so the longest still fits inside one Live Activity |
+| Short animations only | The island shows the panda and a system countdown. The excitement is saved for when he gets back and you open the bag |
+| One control, ideally | A single Bribe button, limited to three a day |
+| No network | Running a job needs no server. The clock is drawn by the system and the bag is opened in the app |
+| Not every phone has an island | The same job shows on the Lock Screen |
+
+Every item in the bag rolls its own rarity, and the odds are shown in the game: Common 70%, Uncommon 22%, Rare 7%, Epic 0.98% and Legendary 0.02%, about one in 5,000. There are eight districts to work through, from the Corner Shop to the Casino. When the city gets too hot, you skip town and start over with a reputation that makes every job pay more.
+
+Zoo Heist is in development for iPhone and is not on the App Store yet. On [the Zoo Heist page](/zooheist) you can watch the island version run and open a bag using the real drop table.
+
+## Quick answers
+
+**Can you play games in the Dynamic Island?** Yes, as Live Activities. They suit short, glanceable play: a timer, a status, a single tap. Anything longer happens in the app.
+
+**How long can a game stay in the Dynamic Island?** Up to eight hours per Live Activity, then the system removes it from the island ([Apple developer docs](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)). A game that runs longer has to start a new one, and that generally means opening the app.
+
+**Do Dynamic Island games drain the battery?** We couldn't find a number from Apple. What Apple does publish is the set of limits above: animations capped at two seconds, none at all on Always-On displays, and a budget on push updates. Zoo Heist's job countdown is drawn by the system, so the game doesn't have to run to keep it moving.
+
+**Is there an idle game for the Dynamic Island?** That is what we are building. [Zoo Heist](/zooheist) is an idle heist game where the Dynamic Island is the main screen, not an extra.
+
+Building something for the Dynamic Island, or want to hear when Zoo Heist ships? Email us at [team@lirium.ai](mailto:team@lirium.ai).

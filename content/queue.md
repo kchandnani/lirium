@@ -32,10 +32,14 @@ Format: `- [ ] topic` for upcoming, `- [x] topic — published YYYY-MM-DD — <u
 
 ## Agent governance, spend and compliance (from 2026-12-08)
 
-- [ ] Colorado's AI rules take effect Jan 1, 2027: what an agent deployment needs to log and disclose (talk to counsel)
+- [x] Colorado's AI rules take effect Jan 1, 2027: what an agent deployment needs to log and disclose (talk to counsel) — published 2026-12-09 — https://lirium.ai/blog/colorado-ai-rules-jan-1-agent-logging
 - [ ] Gartner expects 40% of enterprises to demote or retire agents by 2027. The governance gaps behind that, and how to find yours first
 - [ ] Your agents need their own identities: what AWS, Microsoft Entra and Google now offer, and what to set up first
 - [ ] Agents that act without human approval: surveys show adoption is ahead of enforcement. A one-page approval policy
 - [ ] An inventory of the agents you already pay for: Copilot, Breeze, Agentforce, Fin, Zoom. What each can touch by default
 - [ ] Token spend is the new cloud bill: setting per-agent caps and alerts across OpenAI, Anthropic and Google
 - [ ] Zoom can turn a meeting into assigned work: the permissions to set before the agent sees the call
+
+## Lirium products (Karan-assigned, outside the EDITORIAL.md topic list)
+
+- [x] Dynamic Island games: what Apple allows, and the one we built (Zoo Heist discoverability) — published 2026-12-17 — https://lirium.ai/blog/dynamic-island-games

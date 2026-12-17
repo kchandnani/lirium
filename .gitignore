@@ -53,4 +53,5 @@ node_modules/
 .eslintcache
 
 # Cursor AI
-.cursor/ /.sources
+.cursor/
+/.sources

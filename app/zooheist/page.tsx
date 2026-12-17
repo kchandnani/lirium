@@ -49,6 +49,28 @@ export const metadata: Metadata = {
 }
 
 const GOLD = '#F2AA34'
+
+// Structured data so search engines read this page as a game, not a generic
+// page. No offers or release date until it is on the App Store.
+const gameJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: 'Zoo Heist',
+  url: 'https://lirium.ai/zooheist',
+  description: DESCRIPTION,
+  image: 'https://lirium.ai/zh/og.png',
+  genre: ['Idle game', 'Heist'],
+  gamePlatform: 'iPhone',
+  operatingSystem: 'iOS',
+  applicationCategory: 'GameApplication',
+  keywords: 'Dynamic Island game, Live Activities game, idle game, iPhone',
+  author: { '@type': 'Organization', name: 'Lirium', url: 'https://lirium.ai' },
+  publisher: { '@type': 'Organization', name: 'Lirium', url: 'https://lirium.ai' },
+  subjectOf: {
+    '@type': 'BlogPosting',
+    url: 'https://lirium.ai/blog/dynamic-island-games',
+  },
+}
 const LAUNCH_MAIL = `mailto:${strings.contact.email}?subject=${encodeURIComponent(
   'Zoo Heist launch list'
 )}&body=${encodeURIComponent('Tell me when Zoo Heist is out.')}`
@@ -95,6 +117,10 @@ const DISTRICT_FILES = [
 export default function ZooHeist() {
   return (
     <div className={silkscreen.variable}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(gameJsonLd) }}
+      />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:bg-paper focus:px-3 focus:py-2"
@@ -205,6 +231,14 @@ export default function ZooHeist() {
                   <LootRoll />
                   <p className="mt-4 text-center text-[13px] text-dark-muted">
                     Uses the game’s real drop table. Legendary is 1 in 5,000.
+                  </p>
+                  <p className="mt-2 text-center text-[13px] text-dark-muted">
+                    <Link
+                      href="/blog/dynamic-island-games"
+                      className="text-paper underline decoration-1 underline-offset-4"
+                    >
+                      How a game fits in the Dynamic Island
+                    </Link>
                   </p>
                 </Reveal>
               </div>
